@@ -3,15 +3,58 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Steam Game Popularity Predictor</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 
-<body
-  class="bg-slate-50 text-slate-800 dark:bg-[#0e141b] dark:text-slate-100 min-h-screen transition-colors duration-200">
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="top-navbar">
+      <div class="navbar-inner">
+        <!-- Logo & Project Title -->
+        <div class="brand">
+          <div class="brand-icon" id="brand-icon-slot"></div>
+          <div>
+            <span class="brand-title">Steam Predictor</span>
+            <span class="brand-subtitle">Stage 1: ETL + EDA</span>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="desktop-nav" id="desktop-nav" aria-label="Main navigation"></nav>
+
+        <!-- Controls: API Docs -->
+        <div class="nav-actions">
+          <a
+            href="http://localhost:8000/docs"
+            target="_blank"
+            rel="noreferrer"
+            class="docs-link"
+          >
+            OpenAPI Docs <span id="docs-icon-slot"></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Bar -->
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation"></nav>
+    </header>
+
+    <!-- Main Page Body -->
+    <main class="main-content" id="page-root"></main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      Steam Game Popularity Predictor &bull; Programming for AI &bull; Stage 1 of 3 (ETL + EDA)
+    </footer>
+  </div>
+
+  <script src="assets/vendor/chart.umd.min.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 
 </html>

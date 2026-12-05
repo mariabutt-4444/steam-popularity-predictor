@@ -3,13 +3,13 @@
 [![Stage: Stage 1 (ETL + EDA)](https://img.shields.io/badge/Stage-1%20(ETL%20%2B%20EDA)-blue.svg)](#)
 [![Python: 3.11+](https://img.shields.io/badge/Python-3.11%2B-brightgreen.svg)](#)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110%2B-teal.svg)](#)
-[![React 18](https://img.shields.io/badge/React-18%20%2B%20Vite%20%2B%20TS-blueviolet.svg)](#)
+[![Frontend: Vanilla JS + Chart.js](https://img.shields.io/badge/Frontend-HTML%20%2B%20CSS%20%2B%20JS-teal.svg)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](#)
 
 A full-stack, production-grade data engineering and exploratory data analysis (EDA) application built for the university course **Programming for AI**.
 
 This project represents **Stage 1 of 3** in a machine learning system lifecycle:
-- **Stage 1 (Current):** Data Extraction, Transformation, Validation, Storage, Structured EDA Engine, FastAPI Backend, and React Dashboard.
+- **Stage 1 (Current):** Data Extraction, Transformation, Validation, Storage, Structured EDA Engine, FastAPI Backend, and Vanilla JS Dashboard.
 - **Stage 2 (Planned):** Baseline & Tree-Based ML models (`scikit-learn` / `LightGBM`) serving active inference at `/api/predict`.
 - **Stage 3 (Planned):** Deep Learning with PyTorch, Hyperparameter Optimization via Optuna, Experiment Tracking with MLflow, and CI/CD model deployment.
 
@@ -43,7 +43,7 @@ flowchart TD
     end
 
     subgraph Client
-        UI[React 18 + Vite Frontend\nPort 3000 / Nginx]
+        UI[Vanilla HTML/CSS/JS Frontend\nPort 3000 / Nginx]
         NB[Jupyter Notebook\nnotebooks/eda.ipynb]
     end
 
@@ -84,11 +84,11 @@ flowchart TD
 3. **High-Performance FastAPI Backend (`backend/`):**
    - Asynchronous endpoints for health checks, pagination, filtering, EDA tables, and manual ETL triggers.
    - Protected trigger endpoints with `X-API-Key` authentication.
-4. **Interactive React 18 UI (`frontend/`):**
-   - Built with Vite, TypeScript, Tailwind CSS, Lucide icons, and Recharts.
-   - Pages: **Dashboard**, **EDA Explorer** (with raw data / chart view and CSV export), **Games Browser** (search, filter, detail drawer), **Pipeline Status**, and **Predictor Placeholder**.
+4. **Interactive Web UI (`frontend/`):**
+   - Built with plain HTML, CSS, vanilla ES-module JavaScript, inline Lucide SVG icons, and Chart.js 4 (bundled locally).
+   - Pages: **Dashboard**, **EDA Explorer** (with raw data / chart view and CSV export), **Games Browser** (search, filter, detail drawer), **ETL Pipeline**, and **Predictor Placeholder**.
 5. **Full Dockerization:**
-   - Multi-container `docker-compose.yml` (FastAPI backend + Nginx-served static React frontend).
+   - Multi-container `docker-compose.yml` (FastAPI backend + Nginx-served static frontend).
 
 ---
 
@@ -119,12 +119,16 @@ steam-popularity-predictor/
 │   ├── validate.py           # Pydantic v2 Game & RejectedGame schemas
 │   ├── load.py               # SQLAlchemy 2.0 ORM models & database loader
 │   └── run_pipeline.py       # CLI runner with step-by-step reporting
-├── frontend/                 # React 18 + Vite + Tailwind CSS
-│   ├── src/
-│   │   ├── components/       # Layout, Header, TableViewer, Modals
-│   │   ├── pages/            # Dashboard, EdaExplorer, GamesBrowser, etc.
-│   │   ├── api.ts            # Typed Axios / fetch client
-│   │   └── types/            # TypeScript interfaces
+├── frontend/                 # Vanilla HTML + CSS + ES Modules + Chart.js 4
+│   ├── assets/               # favicon.png and vendor/chart.umd.min.js
+│   ├── css/                  # theme.css (palette variables) & styles.css
+│   ├── js/
+│   │   ├── pages/            # dashboard.js, eda.js, games.js, pipeline.js, predict.js
+│   │   ├── api.js            # Fetch API client
+│   │   ├── config.js         # API base URL configuration
+│   │   ├── main.js           # Shell navigation & page router
+│   │   └── utils.js          # DOM helpers, inline SVG icons, spinner
+│   ├── index.html
 │   ├── Dockerfile
 │   └── nginx.conf
 ├── notebooks/
@@ -148,7 +152,6 @@ steam-popularity-predictor/
 
 #### Prerequisites
 - Python 3.11+
-- Node.js 18+ & npm
 - Git
 
 #### 1. Clone & Set Up Python Environment
@@ -192,10 +195,8 @@ uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
 
 #### 5. Launch Frontend Dashboard
 ```bash
-cd frontend
-npm install
-npm run dev
-# Dashboard available at http://localhost:5173
+python -m http.server 3000 --directory frontend
+# Dashboard available at http://localhost:3000
 ```
 
 ---
@@ -271,12 +272,9 @@ The EDA engine precomputes and serves the following 9 tables via `/api/stats`:
    - `PIPELINE_API_KEY=<your-secret-key>`
 4. Add a persistent disk mounted to `/app/data` to preserve the SQLite database.
 
-### Deploying to Vercel (Frontend)
-1. In [Vercel](https://vercel.com), create a new project and select the `frontend/` directory as the root.
-2. Framework Preset: **Vite**.
-3. Set Environment Variable:
-   - `VITE_API_URL=https://your-backend-service.onrender.com`
-4. Deploy.
+### Deploying Static Frontend (Vercel / Netlify / Any Static Host)
+1. Deploy the `frontend/` directory directly as static assets (no build step required).
+2. Update `API_BASE` in `frontend/js/config.js` to point to your hosted backend API URL (e.g. `https://your-backend-service.onrender.com/api`).
 
 ---
 
@@ -289,6 +287,6 @@ The EDA engine precomputes and serves the following 9 tables via `/api/stats`:
 - [x] **Target Variable:** `popularity_tier` binned into Low/Medium/High matching expected ~69/23/9 distribution.
 - [x] **Structured EDA:** 9 distinct analytical tables with narrative insights.
 - [x] **Data Leakage Separation:** Post-launch metrics quarantined from pre-launch features.
-- [x] **Full-Stack Application:** FastAPI REST API backend + responsive React 18 TypeScript frontend.
+- [x] **Full-Stack Application:** FastAPI REST API backend + responsive HTML/CSS/vanilla JS frontend.
 - [x] **Stage 2/3 Extensibility:** Predict route registered, UI prediction form built, architecture modularized.
 - [x] **Docker & Tests:** 30 comprehensive pytest tests passing, `docker-compose.yml` configured.
